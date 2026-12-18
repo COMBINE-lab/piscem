@@ -812,6 +812,8 @@ fn main() -> Result<(), anyhow::Error> {
                 with_position: sc_opts.with_position,
                 quiet,
                 dict: sc_opts.dict,
+                seqproc_geom: sc_opts.seqproc_geom,
+                seqproc_binds: sc_opts.seqproc_binds,
             };
             map_scrna::run(args)?;
         }
