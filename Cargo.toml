@@ -21,7 +21,9 @@ toml = "0.8"
 # gzip decoder is not compiled in and `--decoder` silently does nothing.
 # `default-features = false` drops piscem-rs's `mimalloc` feature, which only
 # installs a #[global_allocator] in piscem-rs's own binary — we install ours.
-piscem-rs = { path = "../piscem-rs", default-features = false, features = [
+# Temporary git ref to COMBINE-lab/piscem-rs `feat/seqproc-batch-pipeline`.
+# Switch to crates.io version once piscem-rs is published.
+piscem-rs = { git = "https://github.com/COMBINE-lab/piscem-rs.git", branch = "feat/seqproc-batch-pipeline", default-features = false, features = [
   "rapidgzip",
   "seqproc",
 ] }
@@ -46,10 +48,11 @@ opt-level = 3
 [profile.dist]
 inherits = "release"
 
-# Local dev patch: antisequence 0.1.0 on crates.io pulls needletail 0.5 (lzma-sys),
-# which conflicts with sshash-lib's needletail 0.7 (liblzma-sys). Remove once
-# antisequence 0.1.1+ with needletail 0.7 is published.
+# Temporary patches: antisequence 0.1.1 and prepare_fasta 0.2.1 (both on
+# needletail 0.7 / liblzma-sys 0.4) are merged on their `dev` branches but not
+# yet published to crates.io. Remove this [patch.crates-io] block once both are
+# published.
 [patch.crates-io]
-antisequence = { path = "../ANTISEQUENCE" }
-prepare_fasta = { path = "../prepare_fasta" }
+antisequence = { git = "https://github.com/COMBINE-lab/ANTISEQUENCE.git", branch = "dev" }
+prepare_fasta = { git = "https://github.com/COMBINE-lab/prepare_fasta.git", branch = "dev" }
 
