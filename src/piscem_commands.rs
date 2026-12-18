@@ -295,6 +295,22 @@ pub(crate) struct MapSCOpts {
     /// dictionary backend: `auto` (default), `sshash`, or `tiny`.
     #[arg(long, value_enum, default_value_t = DictKind::Auto, help_heading = "Advanced options")]
     pub dict: DictKind,
+
+    /// optional seqproc `.geom` file to preprocess raw reads in memory before mapping
+    ///
+    /// When set, `seqproc` decodes and transforms the raw FASTQ inputs into synchronized
+    /// in-memory batches consumed directly by mapping threads (no intermediate FASTQ files
+    /// or pipes). `-g/--geometry` then describes the transformed reads emitted by `seqproc`.
+    #[arg(long, value_name = "FILE", help_heading = "Preprocessing")]
+    pub seqproc_geom: Option<PathBuf>,
+
+    /// named resource binding (`NAME=PATH`) passed to `--seqproc-geom` (repeatable)
+    #[arg(
+        long = "seqproc-bind",
+        value_name = "NAME=PATH",
+        help_heading = "Preprocessing"
+    )]
+    pub seqproc_binds: Vec<String>,
 }
 
 #[derive(Args, Clone, Debug)]
