@@ -296,6 +296,17 @@ pub(crate) struct MapSCOpts {
     #[arg(long, value_enum, default_value_t = DictKind::Auto, help_heading = "Advanced options")]
     pub dict: DictKind,
 
+    /// memory-map `.ctab` and `.ectab` index tables via zero-copy epserde mmap
+    /// instead of loading owned copies into private heap memory
+    ///
+    /// Cuts startup latency and allows concurrent `piscem` processes to share
+    /// physical index pages, at a small (~4-6%) steady-state random-lookup
+    /// tradeoff compared to owned heap memory (which benefits from 2 MiB
+    /// transparent huge pages). Leave unset (default) for highest single-process
+    /// mapping throughput.
+    #[arg(long, help_heading = "Advanced options")]
+    pub mmap: bool,
+
     /// optional seqproc `.geom` file to preprocess raw reads in memory before mapping
     ///
     /// When set, `seqproc` decodes and transforms the raw FASTQ inputs into synchronized
@@ -410,6 +421,17 @@ pub(crate) struct MapBulkOpts {
     /// dictionary backend: `auto` (default), `sshash`, or `tiny`.
     #[arg(long, value_enum, default_value_t = DictKind::Auto, help_heading = "Advanced options")]
     pub dict: DictKind,
+
+    /// memory-map `.ctab` and `.ectab` index tables via zero-copy epserde mmap
+    /// instead of loading owned copies into private heap memory
+    ///
+    /// Cuts startup latency and allows concurrent `piscem` processes to share
+    /// physical index pages, at a small (~4-6%) steady-state random-lookup
+    /// tradeoff compared to owned heap memory (which benefits from 2 MiB
+    /// transparent huge pages). Leave unset (default) for highest single-process
+    /// mapping throughput.
+    #[arg(long, help_heading = "Advanced options")]
+    pub mmap: bool,
 }
 
 #[derive(Args, Clone, Debug)]
@@ -555,4 +577,15 @@ pub(crate) struct MapSCAtacOpts {
     /// dictionary backend: `auto` (default), `sshash`, or `tiny`.
     #[arg(long, value_enum, default_value_t = DictKind::Auto, help_heading = "Advanced options")]
     pub dict: DictKind,
+
+    /// memory-map `.ctab` and `.ectab` index tables via zero-copy epserde mmap
+    /// instead of loading owned copies into private heap memory
+    ///
+    /// Cuts startup latency and allows concurrent `piscem` processes to share
+    /// physical index pages, at a small (~4-6%) steady-state random-lookup
+    /// tradeoff compared to owned heap memory (which benefits from 2 MiB
+    /// transparent huge pages). Leave unset (default) for highest single-process
+    /// mapping throughput.
+    #[arg(long, help_heading = "Advanced options")]
+    pub mmap: bool,
 }

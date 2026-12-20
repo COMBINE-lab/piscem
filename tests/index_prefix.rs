@@ -198,6 +198,7 @@ fn expected_files(name: &str) -> BTreeSet<String> {
         ".ectab",
         ".tdct",
         ".tct",
+        ".checksums.json",
         ".poison",
         ".poison.json",
         ".sigs.json",

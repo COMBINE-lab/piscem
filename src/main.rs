@@ -683,6 +683,9 @@ fn main() -> Result<(), anyhow::Error> {
                 .k(klen)
                 .threads(threads)
                 .work_dir(work_dir.clone())
+                // Preserve input sequence order so reference IDs are deterministic
+                // across thread counts and decoy blocks stay contiguous.
+                .synchronize_output(true)
                 .call()?;
 
             // Only now, with every reference input read and the cDBG built,
@@ -812,6 +815,7 @@ fn main() -> Result<(), anyhow::Error> {
                 with_position: sc_opts.with_position,
                 quiet,
                 dict: sc_opts.dict,
+                mmap: sc_opts.mmap,
                 seqproc_geom: sc_opts.seqproc_geom,
                 seqproc_binds: sc_opts.seqproc_binds,
             };
@@ -880,6 +884,7 @@ fn main() -> Result<(), anyhow::Error> {
                 skipping_strategy: None,
                 quiet,
                 dict: scatac_opts.dict,
+                mmap: scatac_opts.mmap,
             };
             map_scatac::run(args)?;
         }
@@ -921,6 +926,7 @@ fn main() -> Result<(), anyhow::Error> {
                 max_read_occ: bulk_opts.max_read_occ as usize,
                 quiet,
                 dict: bulk_opts.dict,
+                mmap: bulk_opts.mmap,
             };
             map_bulk::run(args)?;
         }
