@@ -448,6 +448,8 @@ fn build_over_the_core_of_a_legacy_dotted_index_warns() {
             fs::rename(from, s.path(&format!("leg/gen.{ext}"))).unwrap();
         }
     }
+    // piscem-rs <= 0.11.0 did not write `.checksums.json` (added in 0.14.0).
+    let _ = fs::remove_file(s.path("leg/gen.v1.checksums.json"));
     fs::write(s.path("leg/gen.v1_ver.json"), ver("0.11.0")).unwrap();
     s.build_ok(&["-s", "refA.fa", "-o", "leg/gen.v3"]);
     for f in [".sigs.json", "_cfish.json"] {
